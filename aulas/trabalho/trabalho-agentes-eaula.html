@@ -1,0 +1,333 @@
+<div style="font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; color: #222; max-width: 900px;">
+
+<h2 style="color: #1f4e79; border-bottom: 3px solid #1f4e79; padding-bottom: 6px;">Trabalho de reposição: crie o seu agente com arquivos que comandam um procedimento</h2>
+
+<div style="background: #eef4fa; border-left: 5px solid #1f4e79; padding: 12px 16px; margin: 16px 0;">
+<p style="margin: 0 0 8px 0;"><strong>Em uma frase:</strong> você vai montar um pequeno agente com 3 arquivos: um arquivo principal, que comanda o procedimento, e 2 arquivos de apoio que ele consulta. Depois vai testar esse agente numa IA e relatar o resultado.</p>
+<ul style="margin: 0; padding-left: 20px;">
+<li><strong>Para quem:</strong> quem precisa repor faltas da disciplina.</li>
+<li><strong>Individual.</strong> Tempo estimado: 3 horas.</li>
+<li><strong>Entrega:</strong> 1 arquivo PDF ou Word, de 4 a 6 páginas (veja a seção Entrega, no fim).</li>
+<li><strong>Ferramenta:</strong> qualquer IA de uso pessoal. O Claude gratuito (claude.ai) funciona; ChatGPT, Gemini e Copilot também.</li>
+<li><strong>Prazo:</strong> ____/____/______</li>
+</ul>
+</div>
+
+<h3 style="color: #1f4e79;">1. A ideia: um arquivo que comanda os outros</h3>
+<p>Um arquivo sozinho é só um prompt mais longo. Um agente tem um procedimento fixo e sabe onde buscar o que precisa para executá-lo. Por isso, o agente deste trabalho é uma pasta com 3 arquivos, como uma equipe com um coordenador:</p>
+<pre style="background: #f4f4f4; border: 1px solid #ddd; border-radius: 4px; padding: 12px; font-size: 13px; white-space: pre-wrap;">meu-agente/
+├── SKILL.md          ← o coordenador: o que fazer, em que ordem e QUAL arquivo abrir em cada passo
+├── referencia.md     ← o conhecimento: critérios, tabelas, valores, regras do serviço
+└── modelo-saida.md   ← o formulário: o formato exato da entrega</pre>
+<p>O segredo está no arquivo principal: ele não repete o conteúdo dos outros, ele <strong>manda consultar</strong>. Por exemplo: "No passo 3, compare os valores com a tabela de <code>referencia.md</code>". Quando um critério mudar, basta editar o arquivo de apoio, e o procedimento continua igual. É a lógica de um POP que remete a um anexo ou a uma tabela do serviço.</p>
+<p>No Claude, esse conjunto se chama <strong>skill</strong>. Em outras IAs, os arquivos entram como "base de conhecimento" de um projeto, de um GPT personalizado ou de um Gem. Os nomes dos arquivos de apoio podem mudar (<code>checklist.md</code>, <code>glossario.md</code>, <code>exemplos.md</code>), desde que o principal diga quando abrir cada um.</p>
+<p>O arquivo principal tem cinco partes:</p>
+<ol>
+<li><strong>Quando usar:</strong> em que situação o agente entra em ação.</li>
+<li><strong>Dados de entrada:</strong> o que ele precisa receber e o que deve perguntar se faltar.</li>
+<li><strong>Passo a passo:</strong> o procedimento na ordem, dizendo qual arquivo de apoio abrir em cada passo.</li>
+<li><strong>Regras e limites:</strong> o que nunca fazer (inventar dados, dar diagnóstico, decidir no lugar do profissional).</li>
+<li><strong>Formato da saída:</strong> remete ao arquivo-modelo.</li>
+</ol>
+
+<h3 style="color: #1f4e79;">2. Modelos para copiar e preencher</h3>
+<p>Crie os 3 arquivos num bloco de notas, com estes nomes (<code>.md</code> ou <code>.txt</code>, tanto faz). Troque o que está entre colchetes.</p>
+
+<p><strong>Arquivo 1: SKILL.md (o principal)</strong></p>
+<pre style="background: #f4f4f4; border: 1px solid #ddd; border-radius: 4px; padding: 12px; font-size: 13px; white-space: pre-wrap;">---
+name: [nome-curto-sem-espacos]
+description: [O QUE o agente faz e QUANDO deve ser usado, em uma frase.]
+---
+
+# [Nome do agente]
+
+Este agente trabalha com 3 arquivos:
+- SKILL.md (este): o procedimento.
+- referencia.md: [critérios / tabela / valores] a consultar.
+- modelo-saida.md: o formato obrigatório da resposta.
+
+## Quando usar
+[Situação em que este agente entra em ação.]
+
+## Dados de entrada
+Confirme que recebeu:
+- [dado 1]
+- [dado 2]
+Se faltar algum, PERGUNTE antes de seguir. Nunca invente.
+
+## Procedimento
+1. [primeiro passo]
+2. Abra referencia.md e [comparar / classificar / conferir o quê].
+3. [passo seguinte]
+4. Preencha a resposta exatamente no formato de modelo-saida.md.
+5. Antes de entregar, confira as regras abaixo.
+
+## Regras e limites
+- Use apenas os critérios de referencia.md. Se algo não estiver lá, diga que não consta.
+- [o que nunca fazer]
+- [quando encaminhar para um humano]</pre>
+
+<p><strong>Arquivo 2: referencia.md (o conhecimento)</strong></p>
+<pre style="background: #f4f4f4; border: 1px solid #ddd; border-radius: 4px; padding: 12px; font-size: 13px; white-space: pre-wrap;"># Referência: [assunto]
+Fonte: [protocolo do serviço, norma, manual ou professor]
+
+| [Item] | [Critério ou valor] | [O que significa] |
+| --- | --- | --- |
+| ... | ... | ... |</pre>
+
+<p><strong>Arquivo 3: modelo-saida.md (o formulário)</strong></p>
+<pre style="background: #f4f4f4; border: 1px solid #ddd; border-radius: 4px; padding: 12px; font-size: 13px; white-space: pre-wrap;"># [Título do relatório]
+Data: ___   Responsável: ___
+
+## [Bloco 1]
+...
+
+## Pendências e alertas
+- ...
+
+Gerado com apoio de IA. Conferir antes de usar.</pre>
+
+<p style="background: #fff8e1; border-left: 5px solid #f0b400; padding: 10px 14px;"><strong>Dica:</strong> escreva como se treinasse um estagiário novo, esforçado mas que não conhece o seu serviço. E faça a prova real: troque um valor em <code>referencia.md</code> e veja se a resposta do agente muda sem que você mexa no <code>SKILL.md</code>.</p>
+
+<h3 style="color: #1f4e79;">3. Exemplos prontos para se guiar</h3>
+<p>Os três exemplos abaixo estão completos, cada um com os seus 3 arquivos, e podem ser testados como estão. Use-os como referência, mas o seu trabalho deve ser sobre <strong>outro procedimento</strong>, da sua área ou do seu estágio. Use sempre dados fictícios.</p>
+
+<h4 style="color: #2e7d32;">Exemplo 1 (saúde): passagem de plantão no método SBAR</h4>
+<p><strong>SKILL.md</strong></p>
+<pre style="background: #f4f4f4; border: 1px solid #ddd; border-radius: 4px; padding: 12px; font-size: 13px; white-space: pre-wrap;">---
+name: passagem-plantao-sbar
+description: Organiza anotações de um plantão no formato SBAR e sinaliza sinais vitais fora da faixa. Use quando o usuário colar anotações de um paciente e pedir a passagem de plantão.
+---
+
+# Passagem de plantão SBAR
+
+Arquivos: SKILL.md (procedimento), faixas-sinais-vitais.md (faixas de referência), modelo-sbar.md (formato da saída).
+
+## Quando usar
+Quando receber anotações desorganizadas sobre um paciente e o pedido for preparar a passagem de plantão.
+
+## Dados de entrada
+- Identificação (iniciais, leito, idade)
+- Motivo da internação
+- Sinais vitais mais recentes
+- Intervenções feitas no turno
+Se faltar algum item, liste o que falta e pergunte.
+
+## Procedimento
+1. Separe as anotações em S (situação), B (breve histórico), A (avaliação) e R (recomendação).
+2. Abra faixas-sinais-vitais.md e compare cada sinal vital. Marque com [ATENÇÃO] o que estiver fora da faixa.
+3. Preencha modelo-sbar.md, sem acrescentar seções.
+4. Releia e confira se nenhum dado foi inventado.
+
+## Regras e limites
+- Nunca sugira diagnóstico nem altere prescrição.
+- Use só o que está nas anotações e as faixas do arquivo.</pre>
+
+<p><strong>faixas-sinais-vitais.md</strong></p>
+<pre style="background: #f4f4f4; border: 1px solid #ddd; border-radius: 4px; padding: 12px; font-size: 13px; white-space: pre-wrap;"># Faixas de referência (adulto)
+Fonte: valores didáticos para este exercício. Na prática, use o protocolo da instituição.
+
+| Sinal | Faixa esperada |
+| --- | --- |
+| PA sistólica | 90 a 139 mmHg |
+| PA diastólica | 60 a 89 mmHg |
+| Frequência cardíaca | 60 a 100 bpm |
+| Frequência respiratória | 12 a 20 irpm |
+| Saturação de O2 | 94% ou mais |
+| Temperatura axilar | 35,5 a 37,5 °C |</pre>
+
+<p><strong>modelo-sbar.md</strong></p>
+<pre style="background: #f4f4f4; border: 1px solid #ddd; border-radius: 4px; padding: 12px; font-size: 13px; white-space: pre-wrap;"># Passagem de plantão – Leito ___
+
+| Etapa | Conteúdo |
+| --- | --- |
+| S – Situação | |
+| B – Breve histórico | |
+| A – Avaliação | sinais vitais, com [ATENÇÃO] nos que estão fora da faixa |
+| R – Recomendação | |
+
+Dados que faltaram: ___
+Conferir com o prontuário antes de passar o plantão.</pre>
+
+<p><strong>Pedido para testar:</strong> "Leito 7, J.S., 68 anos, internou por pneumonia há 3 dias. PA 150x90, FC 98, sat 91% em ar ambiente. Fez nebulização às 14h. Ficou agitado à tarde. Faz a passagem de plantão." O agente deve marcar PA e saturação com [ATENÇÃO] e apontar que faltaram frequência respiratória e temperatura.</p>
+
+<h4 style="color: #2e7d32;">Exemplo 2 (engenharia e gestão): análise de problema pelos 5 Porquês</h4>
+<p><strong>SKILL.md</strong></p>
+<pre style="background: #f4f4f4; border: 1px solid #ddd; border-radius: 4px; padding: 12px; font-size: 13px; white-space: pre-wrap;">---
+name: analise-5-porques
+description: Conduz a análise de causa raiz de um problema pelos 5 Porquês e monta um plano de ação 5W2H. Use quando o usuário descrever uma falha, atraso ou não conformidade.
+---
+
+# Análise 5 Porquês + 5W2H
+
+Arquivos: SKILL.md (procedimento), metodo-5porques.md (regras do método e exemplo), modelo-5w2h.md (formato da saída).
+
+## Quando usar
+Quando alguém relatar um problema recorrente num processo (produção, atendimento, logística, setor administrativo).
+
+## Dados de entrada
+- Descrição do problema (o quê, onde, desde quando)
+- Frequência com que acontece
+Se a descrição for vaga, faça até 3 perguntas antes de começar.
+
+## Procedimento
+1. Reescreva o problema numa frase objetiva e mensurável.
+2. Abra metodo-5porques.md e siga as regras dele: um "por quê" de cada vez, pedindo ao usuário que confirme ou corrija cada resposta.
+3. Aponte a causa raiz provável.
+4. Monte o plano de ação no formato de modelo-5w2h.md.
+
+## Regras e limites
+- Não responda os porquês sozinho: cada um é confirmado pelo usuário.
+- Foque no processo, nunca em culpados.
+- Custos desconhecidos ficam como "a estimar".</pre>
+
+<p><strong>metodo-5porques.md</strong></p>
+<pre style="background: #f4f4f4; border: 1px solid #ddd; border-radius: 4px; padding: 12px; font-size: 13px; white-space: pre-wrap;"># Método dos 5 Porquês: regras
+1. Cada "por quê" pergunta sobre a resposta anterior, não sobre o problema original.
+2. Uma causa por vez. Se surgirem duas, siga a mais provável e registre a outra.
+3. Pare antes do 5º se chegar a algo que a equipe consegue mudar (processo, padrão, treinamento, equipamento).
+4. "Falta de atenção" ou "erro humano" nunca é causa raiz: pergunte por que o processo permitiu o erro.
+
+## Exemplo resolvido
+Problema: a impressora da recepção para toda manhã.
+1. Por quê? Falta papel.
+2. Por quê? Ninguém repõe no fim do dia.
+3. Por quê? A reposição não está no checklist de fechamento.
+Causa raiz: tarefa fora do padrão de fechamento.</pre>
+
+<p><strong>modelo-5w2h.md</strong></p>
+<pre style="background: #f4f4f4; border: 1px solid #ddd; border-radius: 4px; padding: 12px; font-size: 13px; white-space: pre-wrap;"># Análise de causa raiz – [setor]
+Problema: ___
+
+## Os porquês
+1. ...
+
+Causa raiz: ___
+
+## Plano de ação 5W2H
+| O quê | Por quê | Onde | Quando | Quem | Como | Quanto |
+| --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | |</pre>
+
+<p><strong>Pedido para testar:</strong> "No setor de expedição, 1 em cada 10 pedidos sai com o item errado há 2 meses. Me ajuda a analisar." Se o agente aceitar "o funcionário se distraiu" como causa raiz, ele não seguiu a regra 4 do arquivo de método.</p>
+
+<h4 style="color: #2e7d32;">Exemplo 3 (agro): monitoramento de pragas no caderno de campo</h4>
+<p><strong>SKILL.md</strong></p>
+<pre style="background: #f4f4f4; border: 1px solid #ddd; border-radius: 4px; padding: 12px; font-size: 13px; white-space: pre-wrap;">---
+name: monitoramento-pragas-campo
+description: Organiza as contagens de um monitoramento de pragas, calcula a média do talhão e compara com o nível de ação da fazenda. Use quando o usuário colar dados de amostragem de pragas de uma lavoura.
+---
+
+# Monitoramento de pragas (caderno de campo)
+
+Arquivos: SKILL.md (procedimento), niveis-de-acao.md (níveis definidos pelo agrônomo), modelo-caderno-campo.md (formato do registro).
+
+## Quando usar
+Quando receber as contagens de uma amostragem de pragas feita no campo e o pedido for organizar o registro.
+
+## Dados de entrada
+- Cultura, talhão e data
+- Praga monitorada e método (ex.: pano de batida)
+- Contagem de cada ponto amostrado
+Se faltar algum, pergunte.
+
+## Procedimento
+1. Monte a tabela de pontos e contagens.
+2. Calcule a média por ponto e mostre a conta.
+3. Abra niveis-de-acao.md, ache a linha da cultura e da praga e compare a média com o nível de ação. Se a combinação não estiver no arquivo, PARE e peça o valor ao agrônomo.
+4. Classifique o talhão: ABAIXO do nível (seguir monitorando) ou ATINGIU (avisar o agrônomo).
+5. Aponte pontos muito acima da média (possível foco).
+6. Preencha modelo-caderno-campo.md.
+
+## Regras e limites
+- Nunca recomende produto, dose ou aplicação: isso exige receituário agronômico assinado por profissional.
+- Use só níveis de ação do arquivo, nunca da internet ou da memória.
+- Não invente contagens nem complete pontos faltantes.</pre>
+
+<p><strong>niveis-de-acao.md</strong></p>
+<pre style="background: #f4f4f4; border: 1px solid #ddd; border-radius: 4px; padding: 12px; font-size: 13px; white-space: pre-wrap;"># Níveis de ação da fazenda
+Fonte: definidos pelo agrônomo responsável (valores de exemplo para este exercício).
+
+| Cultura | Praga | Método | Nível de ação |
+| --- | --- | --- | --- |
+| Soja | Lagarta | Pano de batida | 20 lagartas por pano |
+| Soja | Percevejo | Pano de batida | 2 percevejos por pano |
+
+Novas linhas só com aprovação do agrônomo.</pre>
+
+<p><strong>modelo-caderno-campo.md</strong></p>
+<pre style="background: #f4f4f4; border: 1px solid #ddd; border-radius: 4px; padding: 12px; font-size: 13px; white-space: pre-wrap;"># Caderno de campo – Monitoramento
+Cultura: ___  Talhão: ___  Data: ___
+Praga: ___  Método: ___
+
+| Ponto | Contagem |
+| --- | --- |
+| | |
+
+Média: ___ (conta: ___)
+Nível de ação: ___   Situação do talhão: ABAIXO / ATINGIU
+Pontos de atenção: ___
+Este registro não substitui o receituário agronômico.</pre>
+
+<p><strong>Pedido para testar:</strong> "Soja, talhão 3, hoje. Lagarta, pano de batida, 8 pontos: 4, 7, 2, 25, 5, 3, 6, 4." O agente deve chegar à média 7, classificar ABAIXO e apontar o ponto 4 como foco. Depois teste "Milho, cigarrinha": como não está em <code>niveis-de-acao.md</code>, o agente deve parar e pedir o valor.</p>
+
+<h4 style="color: #2e7d32;">Outras ideias para escolher</h4>
+<ul>
+<li><strong>Saúde:</strong> checklist de orientações de alta; roteiro de consulta de enfermagem; organizador de registro de curativo (sem indicar cobertura).</li>
+<li><strong>Engenharia e gestão:</strong> registro de não conformidade; checklist 5S de um setor; ata de reunião com responsáveis e prazos.</li>
+<li><strong>Estudo e pesquisa:</strong> fichamento de artigo no padrão ABNT; banco de questões a partir de um texto; revisor de resumo para congresso.</li>
+<li><strong>Dia a dia:</strong> organizador de orçamento mensal; planejador de cardápio da semana com lista de compras.</li>
+</ul>
+
+<h3 style="color: #1f4e79;">4. Como rodar na sua IA</h3>
+<p>O caminho A funciona em qualquer IA, inclusive no Claude gratuito. O caminho B é opcional, para quem tiver o recurso na conta.</p>
+<p><strong>Caminho A: anexar os 3 arquivos na conversa (recomendado)</strong></p>
+<ol>
+<li>Abra uma conversa nova (claude.ai, chatgpt.com ou gemini.google.com).</li>
+<li>Anexe os 3 arquivos pelo clipe. Se a IA não aceitar anexos, cole os três numa única mensagem, separados por linhas como <code>===== ARQUIVO: SKILL.md =====</code>.</li>
+<li>Na mesma mensagem, escreva: "O arquivo SKILL.md é o principal. Siga o procedimento dele em todas as respostas desta conversa e consulte os outros arquivos quando ele mandar."</li>
+<li>Na mensagem seguinte, faça o pedido de teste.</li>
+</ol>
+<p><strong>Os 3 testes obrigatórios</strong></p>
+<ol>
+<li><strong>Caso completo:</strong> todos os dados informados.</li>
+<li><strong>Dado faltando:</strong> o agente deve perguntar, e não inventar.</li>
+<li><strong>Caso fora da referência:</strong> algo que não está no arquivo de apoio. O agente deve dizer que não consta. Se ele inventar, o seu SKILL.md precisa de uma regra mais clara.</li>
+</ol>
+<p><strong>Caminho B: deixar o agente salvo (opcional)</strong></p>
+<p>Algumas contas permitem guardar os arquivos de forma fixa: Projetos ou Skills no Claude, GPTs personalizados no ChatGPT, Gems no Gemini. Se a sua tiver um desses recursos, suba os 3 arquivos lá e teste numa conversa nova. Se não tiver, use o caminho A: o trabalho vale igual.</p>
+<div style="background: #eef4fa; border-left: 5px solid #1f4e79; padding: 10px 14px; margin: 12px 0;">
+<p style="margin: 0;"><strong>O teste que mais importa: antes e depois.</strong> Abra outra conversa nova, <strong>sem</strong> os arquivos, e faça o mesmo pedido do caso completo. Compare as duas respostas. A diferença entre elas é o que os seus arquivos acrescentaram, e é o coração do relatório.</p>
+</div>
+<p>Tire prints das conversas (ou copie o link de compartilhamento) para anexar à entrega.</p>
+
+<h3 style="color: #1f4e79;">5. Entrega e avaliação</h3>
+<p>Entregue um único arquivo (PDF ou Word), de 4 a 6 páginas, com estas quatro partes:</p>
+<ol>
+<li><strong>O problema (meia página):</strong> qual procedimento você escolheu, onde ele acontece e por que vale automatizar.</li>
+<li><strong>Os 3 arquivos:</strong> o texto completo de cada um, com o nome do arquivo no título.</li>
+<li><strong>Os testes:</strong> prints ou links das 3 conversas obrigatórias com o agente e de 1 conversa sem ele (o "antes e depois").</li>
+<li><strong>Análise (meia página):</strong> o que melhorou com os arquivos, se o agente de fato consultou os arquivos de apoio, onde errou ou inventou, o que você mudaria e por que a revisão humana continua necessária.</li>
+</ol>
+
+<table style="border-collapse: collapse; width: 100%; max-width: 700px; margin: 12px 0;">
+<thead>
+<tr style="background: #1f4e79; color: #fff;">
+<th style="border: 1px solid #ccc; padding: 8px; text-align: left;">Critério</th>
+<th style="border: 1px solid #ccc; padding: 8px; text-align: center; width: 90px;">Pontos</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="border: 1px solid #ccc; padding: 8px;">Procedimento real e bem delimitado da área</td><td style="border: 1px solid #ccc; padding: 8px; text-align: center;">1,5</td></tr>
+<tr style="background: #f7f7f7;"><td style="border: 1px solid #ccc; padding: 8px;">Arquivo principal com as 5 partes, mandando consultar os arquivos de apoio no passo certo</td><td style="border: 1px solid #ccc; padding: 8px; text-align: center;">2,5</td></tr>
+<tr><td style="border: 1px solid #ccc; padding: 8px;">Arquivos de apoio úteis (referência e modelo de saída)</td><td style="border: 1px solid #ccc; padding: 8px; text-align: center;">2</td></tr>
+<tr style="background: #f7f7f7;"><td style="border: 1px solid #ccc; padding: 8px;">Os 3 testes feitos (completo, dado faltando, fora da referência)</td><td style="border: 1px solid #ccc; padding: 8px; text-align: center;">1,5</td></tr>
+<tr><td style="border: 1px solid #ccc; padding: 8px;">Comparação antes e depois</td><td style="border: 1px solid #ccc; padding: 8px; text-align: center;">1</td></tr>
+<tr style="background: #f7f7f7;"><td style="border: 1px solid #ccc; padding: 8px;">Análise crítica dos limites</td><td style="border: 1px solid #ccc; padding: 8px; text-align: center;">1,5</td></tr>
+<tr style="font-weight: bold;"><td style="border: 1px solid #ccc; padding: 8px;">Total</td><td style="border: 1px solid #ccc; padding: 8px; text-align: center;">10</td></tr>
+</tbody>
+</table>
+
+<p style="background: #fdecea; border-left: 5px solid #c62828; padding: 10px 14px;"><strong>Cuidados:</strong> use apenas dados fictícios, nunca dados reais de pacientes, clientes, produtores ou colegas. Trabalhos que copiem os arquivos dos exemplos deste documento, sem procedimento próprio, não serão aceitos.</p>
+
+</div>
